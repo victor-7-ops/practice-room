@@ -1,12 +1,12 @@
+import { Suspense, lazy, useEffect, useState } from 'react'
+
+const PracticeRoom = lazy(() => import('../three/PracticeRoom'))
+
 interface HeroVisualProps {
   onObjectSelect?: (sectionId: string) => void
 }
 
-/**
- * Phase 1: static fallback card. Phase 2 swaps in the lazy R3F canvas
- * behind this same interface (onObjectSelect drives anchor scrolling).
- */
-export default function HeroVisual(_props: HeroVisualProps) {
+function FallbackCard() {
   return (
     <div
       className="relative flex h-full min-h-[320px] w-full items-center justify-center overflow-hidden rounded-3xl border border-mist/10 lg:min-h-[480px]"
@@ -23,10 +23,41 @@ export default function HeroVisual(_props: HeroVisualProps) {
               'linear-gradient(135deg, rgba(255,77,28,0.5) 0%, rgba(255,158,44,0.35) 100%)',
           }}
         />
-        <p className="text-xs uppercase tracking-[0.3em] text-mist/50">
-          3D Practice Room — coming in Phase 2
-        </p>
+        <p className="text-xs uppercase tracking-[0.3em] text-mist/50">The Practice Room</p>
       </div>
+    </div>
+  )
+}
+
+function webglAvailable(): boolean {
+  try {
+    const canvas = document.createElement('canvas')
+    return !!(canvas.getContext('webgl2') ?? canvas.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
+/** Renders the 3D Practice Room when capable; static fallback otherwise (Rule 2). */
+export default function HeroVisual({ onObjectSelect }: HeroVisualProps) {
+  const [enable3D, setEnable3D] = useState(false)
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const smallViewport = window.innerWidth < 640
+    const lowEnd = navigator.hardwareConcurrency <= 2
+    setEnable3D(!reduced && !smallViewport && !lowEnd && webglAvailable())
+  }, [])
+
+  if (!enable3D) {
+    return <FallbackCard />
+  }
+
+  return (
+    <div className="relative h-full min-h-[320px] w-full overflow-hidden rounded-3xl lg:min-h-[480px]">
+      <Suspense fallback={<FallbackCard />}>
+        <PracticeRoom onObjectSelect={onObjectSelect ?? (() => undefined)} />
+      </Suspense>
     </div>
   )
 }
