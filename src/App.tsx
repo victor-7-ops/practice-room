@@ -2,6 +2,7 @@ import Hero from './components/Hero'
 import Marquee from './components/Marquee'
 import About from './components/About'
 import WhatIDo from './components/WhatIDo'
+import Projects from './components/Projects'
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
       <Marquee />
       <About />
       <WhatIDo />
+      <Projects />
     </main>
   )
 }
