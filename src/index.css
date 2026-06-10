@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  background-color: #0b0d10;
+  color: #e3e8ec;
+  font-family: 'Kanit', sans-serif;
+  scroll-behavior: smooth;
+}
+
+.hero-heading {
+  background: linear-gradient(180deg, #5c6670 0%, #c8d6de 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid #ff9e2c;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
