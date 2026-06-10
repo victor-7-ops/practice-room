@@ -3,6 +3,7 @@ import Marquee from './components/Marquee'
 import About from './components/About'
 import WhatIDo from './components/WhatIDo'
 import Projects from './components/Projects'
+import Footer from './components/Footer'
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
       <About />
       <WhatIDo />
       <Projects />
+      <Footer />
     </main>
   )
 }

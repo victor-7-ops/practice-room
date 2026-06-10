@@ -65,7 +65,12 @@ export default function Marquee() {
   }, [reduced])
 
   return (
-    <section ref={sectionRef} aria-label="Work and life in motion" className="overflow-hidden py-16">
+    <section
+      ref={sectionRef}
+      id="music"
+      aria-label="Work and life in motion"
+      className="overflow-hidden py-16"
+    >
       <MarqueeRow
         items={profile.marqueeRow1}
         label="// SHIPPED"
