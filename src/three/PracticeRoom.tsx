@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Html, OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
@@ -211,7 +211,7 @@ function ObjectShapes({ id, accent }: { id: string; accent: string }) {
 interface RoomObjectProps {
   def: RoomObjectDef
   index: number
-  startTime: number
+  startTime: React.RefObject<number | null>
   bouncing: boolean
   onSelect: (sectionId: string) => void
   onInteract: () => void
@@ -230,7 +230,7 @@ function RoomObject({ def, index, startTime, bouncing, onSelect, onInteract }: R
     if (!g || !n) return
 
     // entry: scale in from 0 with 80ms stagger
-    const elapsed = state.clock.elapsedTime - startTime - index * 0.08
+    const elapsed = state.clock.elapsedTime - (startTime.current ?? 0) - index * 0.08
     const entry = THREE.MathUtils.clamp(elapsed * 2.5, 0, 1)
     const eased = 1 - Math.pow(1 - entry, 3)
 
@@ -375,7 +375,7 @@ function Scene({ onObjectSelect }: { onObjectSelect: (sectionId: string) => void
               key={def.id}
               def={def}
               index={i}
-              startTime={startTime.current ?? 0}
+              startTime={startTime}
               bouncing={bounceId === def.id}
               onSelect={onObjectSelect}
               onInteract={markInteraction}

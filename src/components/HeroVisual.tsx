@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 
 const PracticeRoom = lazy(() => import('../three/PracticeRoom'))
 
@@ -38,16 +38,17 @@ function webglAvailable(): boolean {
   }
 }
 
+function shouldEnable3D(): boolean {
+  if (typeof window === 'undefined') return false
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const smallViewport = window.innerWidth < 640
+  const lowEnd = navigator.hardwareConcurrency <= 2
+  return !reduced && !smallViewport && !lowEnd && webglAvailable()
+}
+
 /** Renders the 3D Practice Room when capable; static fallback otherwise (Rule 2). */
 export default function HeroVisual({ onObjectSelect }: HeroVisualProps) {
-  const [enable3D, setEnable3D] = useState(false)
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const smallViewport = window.innerWidth < 640
-    const lowEnd = navigator.hardwareConcurrency <= 2
-    setEnable3D(!reduced && !smallViewport && !lowEnd && webglAvailable())
-  }, [])
+  const [enable3D] = useState(shouldEnable3D)
 
   if (!enable3D) {
     return <FallbackCard />
