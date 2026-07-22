@@ -7,7 +7,7 @@ body,
 #root {
   background-color: #0b0d10;
   color: #e3e8ec;
-  font-family: 'Kanit', sans-serif;
+  font-family: var(--font-kanit), sans-serif;
   scroll-behavior: smooth;
 }
 

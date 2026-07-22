@@ -12,15 +12,18 @@ export default function Problem() {
           {problemSection.headline}
         </h2>
       </FadeIn>
-      <ul className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
-        {problemSection.bullets.map((bullet, i) => (
-          <FadeIn key={bullet} delay={0.1 + i * 0.05}>
-            <li className="rounded-2xl border border-mist/10 bg-ink-2 px-5 py-4 text-sm text-mist/80">
+      <FadeIn delay={0.1}>
+        <ul className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
+          {problemSection.bullets.map((bullet) => (
+            <li
+              key={bullet}
+              className="rounded-2xl border border-mist/10 bg-ink-2 px-5 py-4 text-sm text-mist/80"
+            >
               {bullet}
             </li>
-          </FadeIn>
-        ))}
-      </ul>
+          ))}
+        </ul>
+      </FadeIn>
     </section>
   )
 }

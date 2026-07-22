@@ -21,13 +21,24 @@ export default function FAQAccordion() {
                   type="button"
                   onClick={() => setOpenIndex(open ? null : i)}
                   aria-expanded={open}
+                  aria-controls={`faq-panel-${i}`}
+                  id={`faq-trigger-${i}`}
                   className="flex w-full items-center justify-between py-5 text-left text-sm font-bold uppercase tracking-wide text-mist"
                 >
                   {item.question}
-                  <span className="ml-4 text-amber">{open ? '−' : '+'}</span>
+                  <span className="ml-4 text-amber" aria-hidden="true">
+                    {open ? '−' : '+'}
+                  </span>
                 </button>
                 {open && (
-                  <p className="pb-5 text-sm font-light text-mist/70">{item.answer}</p>
+                  <p
+                    id={`faq-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`faq-trigger-${i}`}
+                    className="pb-5 text-sm font-light text-mist/70"
+                  >
+                    {item.answer}
+                  </p>
                 )}
               </div>
             </FadeIn>

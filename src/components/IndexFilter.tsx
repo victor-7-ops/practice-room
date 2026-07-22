@@ -16,6 +16,7 @@ export default function IndexFilter({ items }: { items: IndexItem[] }) {
             key={category}
             type="button"
             onClick={() => setFilter(category)}
+            aria-pressed={filter === category}
             className="rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors"
             style={
               filter === category

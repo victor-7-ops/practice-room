@@ -15,8 +15,8 @@ export default {
         coolred: '#FF3B3B',
       },
       fontFamily: {
-        sans: ['Kanit', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['var(--font-kanit)', 'sans-serif'],
+        mono: ['var(--font-jetbrains-mono)', 'monospace'],
       },
     },
   },

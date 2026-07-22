@@ -35,25 +35,22 @@ export default function Hero() {
         <div className="relative">
           <CommitGraph />
           <div className="relative z-10">
+            {/* Headline/subhead render immediately — no FadeIn — this is the LCP element and must not wait on hydration + IntersectionObserver. */}
             <h1>
-              <FadeIn delay={0.15} y={40}>
-                <span
-                  className="hero-heading block font-black leading-[0.95]"
-                  style={{ fontSize: 'clamp(2.8rem, 8vw, 6rem)' }}
-                >
-                  {heroV2.headline}
-                </span>
-              </FadeIn>
+              <span
+                className="hero-heading block font-black leading-[0.95]"
+                style={{ fontSize: 'clamp(2.8rem, 8vw, 6rem)' }}
+              >
+                {heroV2.headline}
+              </span>
             </h1>
-            <FadeIn delay={0.3}>
-              <p className="mt-6 max-w-md font-light text-mist">{heroV2.subhead}</p>
-            </FadeIn>
-            <FadeIn delay={0.4}>
+            <p className="mt-6 max-w-md font-light text-mist">{heroV2.subhead}</p>
+            <FadeIn delay={0.1}>
               <p className="mt-6 text-[0.65rem] uppercase tracking-[0.25em] text-amber sm:text-xs">
                 {heroV2.trustLine}
               </p>
             </FadeIn>
-            <FadeIn delay={0.5}>
+            <FadeIn delay={0.2}>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="/discovery"
@@ -78,7 +75,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <FadeIn delay={0.6} y={30} className="h-full">
+        <FadeIn delay={0.3} y={30} className="h-full">
           <AgentDemo />
         </FadeIn>
       </div>

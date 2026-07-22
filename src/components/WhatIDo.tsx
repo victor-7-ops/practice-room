@@ -7,7 +7,7 @@ export default function WhatIDo() {
 
   return (
     <section
-      id="services"
+      id="capabilities"
       className="rounded-t-[40px] bg-white px-5 py-20 text-[#0B0D10] sm:rounded-t-[50px] sm:px-8 sm:py-24 md:rounded-t-[60px] md:px-10 md:py-32"
     >
       <h2

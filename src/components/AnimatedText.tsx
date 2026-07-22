@@ -36,7 +36,7 @@ export default function AnimatedText({ text, className }: AnimatedTextProps) {
 
   const chars = text.split('')
   return (
-    <p ref={ref} className={className} aria-label={text}>
+    <p ref={ref} className={className} role="text" aria-label={text}>
       <span aria-hidden="true">
         {chars.map((char, i) => (
           <Char

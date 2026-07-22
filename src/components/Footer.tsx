@@ -65,7 +65,7 @@ export default function Footer() {
           ))}
       </div>
 
-      <p className="mt-12 text-xs text-mist/40">{profile.footerSmallPrint}</p>
+      <p className="mt-12 text-xs text-mist/70">{profile.footerSmallPrint}</p>
     </footer>
   )
 }

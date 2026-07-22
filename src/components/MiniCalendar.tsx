@@ -24,7 +24,7 @@ export default function MiniCalendar() {
     <div className="flex h-full w-full flex-col justify-center rounded-2xl border border-mist/10 bg-ink p-3">
       <div className="grid grid-cols-7 gap-1">
         {DAYS.map((day) => (
-          <span key={day} className="text-center text-[0.5rem] tracking-wider text-mist/40">
+          <span key={day} className="text-center text-[0.5rem] tracking-wider text-mist/70">
             {day}
           </span>
         ))}
