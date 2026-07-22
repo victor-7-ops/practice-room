@@ -37,7 +37,7 @@ export default function CaseStudy() {
         </div>
         <FadeIn delay={0.6}>
           <a
-            href="#contact"
+            href={`/project/${opsAgentCaseStudy.slug}`}
             className="mt-8 inline-block text-sm font-bold uppercase tracking-widest text-amber hover:text-gold"
           >
             {opsAgentCaseStudy.ctaLabel}

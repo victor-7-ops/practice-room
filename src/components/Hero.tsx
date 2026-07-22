@@ -2,7 +2,6 @@
 import { heroV2 } from '../content/v2'
 import FadeIn from './FadeIn'
 import Navbar from './Navbar'
-import GhostButton from './GhostButton'
 import CommitGraph from './CommitGraph'
 import AgentDemo from './AgentDemo'
 
@@ -57,7 +56,7 @@ export default function Hero() {
             <FadeIn delay={0.5}>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
-                  href="#contact"
+                  href="/discovery"
                   className="inline-block rounded-full px-8 py-3.5 font-medium uppercase tracking-wider text-ink transition-transform duration-200 hover:scale-105"
                   style={{
                     background:
@@ -68,7 +67,12 @@ export default function Hero() {
                 >
                   {heroV2.ctaPrimary}
                 </a>
-                <GhostButton label={heroV2.ctaGhost} url="#work" />
+                <a
+                  href="/work"
+                  className="inline-block rounded-full border-2 border-mist px-5 py-2 text-xs font-medium uppercase tracking-wider text-mist transition-colors duration-200 hover:bg-mist hover:text-ink sm:px-6 sm:py-2.5 sm:text-sm"
+                >
+                  {heroV2.ctaGhost}
+                </a>
               </div>
             </FadeIn>
           </div>

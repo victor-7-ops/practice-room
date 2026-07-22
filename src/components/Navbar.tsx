@@ -54,7 +54,7 @@ export default function Navbar() {
       </div>
 
       <a
-        href="#contact"
+        href="/discovery"
         className="rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider text-ink"
         style={{
           background:

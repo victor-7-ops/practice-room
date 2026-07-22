@@ -42,6 +42,17 @@ export interface IndexItem {
   url: string
 }
 
+export interface FeaturedProject {
+  slug: string
+  number: string
+  name: string
+  category: string
+  outcome: string
+  stack: string[]
+  liveUrl: string
+  repoUrl: string
+}
+
 export interface PricingTier {
   name: string
   range: string
@@ -168,6 +179,81 @@ export const faq: FAQItem[] = [
 ]
 
 export const pricingBenchmark = 'TODO: pricing tiers not yet decided — see BUILDPLAN.md §10 blocker #4'
+
+// Tier 1 — §4.8. Order per BUILDPLAN: OpsAgent, HRIS, JamSpace, ShopMonitor, Procurement Agent, PickleSpace.
+export const featuredProjects: FeaturedProject[] = [
+  {
+    slug: 'opsagent',
+    number: '01',
+    name: 'OpsAgent',
+    category: 'AI & automation',
+    outcome: 'Invoice reconciliation agent — ~20 hrs/week saved, ~150 invoices/mo, ~95% match accuracy.',
+    stack: ['TODO: stack list'],
+    liveUrl: 'TODO: live url',
+    repoUrl: 'TODO: repo url',
+  },
+  {
+    slug: 'hris',
+    number: '02',
+    name: 'HRIS',
+    category: 'Payroll & compliance',
+    outcome: 'Payroll and statutory compliance system for PH SMEs — redacted client details.',
+    stack: ['TODO: stack list'],
+    liveUrl: 'TODO: live url (likely private/redacted)',
+    repoUrl: 'TODO: repo url',
+  },
+  {
+    slug: 'jamspace',
+    number: '03',
+    name: 'JamSpace',
+    category: 'SaaS',
+    outcome: 'Studio rehearsal booking SaaS.',
+    stack: ['TODO: stack list'],
+    liveUrl: 'https://example.com/TODO-jamspace',
+    repoUrl: 'TODO: repo url',
+  },
+  {
+    slug: 'shopmonitor',
+    number: '04',
+    name: 'ShopMonitor',
+    category: 'Cloud infrastructure',
+    outcome: 'Monitoring and CI/CD pipeline for zero-cost cloud deployments.',
+    stack: ['TODO: stack list'],
+    liveUrl: 'TODO: live url',
+    repoUrl: 'TODO: repo url',
+  },
+  {
+    slug: 'procurement-agent',
+    number: '05',
+    name: 'Procurement Agent',
+    category: 'AI & automation',
+    outcome: 'TODO: outcome paragraph — needs case study per BUILDPLAN Phase 0 item 2.',
+    stack: ['TODO: stack list'],
+    liveUrl: 'TODO: live url',
+    repoUrl: 'TODO: repo url',
+  },
+  {
+    slug: 'picklespace',
+    number: '06',
+    name: 'PickleSpace',
+    category: 'Product',
+    outcome: 'Pickleball court booking PWA for Cebu.',
+    stack: ['TODO: stack list'],
+    liveUrl: 'https://example.com/TODO-picklespace',
+    repoUrl: 'TODO: repo url',
+  },
+]
+
+// Dense index tier — §4.9.
+export const indexItems: IndexItem[] = [
+  { name: 'Padayon', category: 'Other', url: 'TODO: url' },
+  { name: 'jamtrade-bot', category: 'AI & automation', url: 'TODO: url' },
+  { name: 'RouteMaster', category: 'Other', url: 'TODO: url' },
+  { name: 'KTD site', category: 'Music', url: 'TODO: url' },
+  { name: 'KTD Fan Pass', category: 'Music', url: 'TODO: url' },
+  { name: 'Airtable automation', category: 'AI & automation', url: 'TODO: url' },
+  { name: 'Security research', category: 'Other', url: 'TODO: url' },
+]
 
 export const contactV2 = {
   phone: 'TODO: phone number',

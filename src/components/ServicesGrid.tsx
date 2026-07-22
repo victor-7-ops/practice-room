@@ -13,7 +13,7 @@ export default function ServicesGrid() {
               </h3>
               <p className="mt-3 text-sm font-light text-mist/70">{service.body}</p>
               <a
-                href={`#case-study`}
+                href={`/project/${service.proofSlug}`}
                 className="mt-4 inline-block text-xs font-bold uppercase tracking-widest text-amber hover:text-gold"
               >
                 {service.proofLabel} →
