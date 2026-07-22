@@ -1,3 +1,4 @@
+'use client'
 import { useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { courtNames } from '../content/profile'

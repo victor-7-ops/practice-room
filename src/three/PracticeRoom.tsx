@@ -1,3 +1,4 @@
+'use client'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Html, OrbitControls } from '@react-three/drei'

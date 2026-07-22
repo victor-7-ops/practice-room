@@ -1,3 +1,4 @@
+'use client'
 import { Suspense, lazy, useState } from 'react'
 
 const PracticeRoom = lazy(() => import('../three/PracticeRoom'))

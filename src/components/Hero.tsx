@@ -1,3 +1,4 @@
+'use client'
 import { profile } from '../content/profile'
 import FadeIn from './FadeIn'
 import Navbar from './Navbar'
