@@ -1,12 +1,12 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { profile } from '../content/profile'
+import { heroV2 } from '../content/v2'
 
 const links = [
-  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
   { label: 'Work', href: '#work' },
-  { label: 'Music', href: '#music' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Process', href: '#process' },
 ]
 
 export default function Navbar() {
@@ -41,17 +41,28 @@ export default function Navbar() {
         {profile.name.split(' ')[0]}
       </a>
 
-      <div className="flex items-center gap-6 md:gap-10">
+      <div className="hidden items-center gap-8 md:flex">
         {links.map((link) => (
           <a
             key={link.href}
             href={link.href}
-            className="text-sm font-medium uppercase tracking-wider text-mist transition-opacity duration-200 hover:opacity-70 md:text-base"
+            className="text-sm font-medium uppercase tracking-wider text-mist transition-opacity duration-200 hover:opacity-70"
           >
             {link.label}
           </a>
         ))}
       </div>
+
+      <a
+        href="#contact"
+        className="rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider text-ink"
+        style={{
+          background:
+            'linear-gradient(123deg, #1A0E08 7%, #FF4D1C 37%, #FF9E2C 72%, #FFD166 100%)',
+        }}
+      >
+        {heroV2.ctaPrimary}
+      </a>
     </nav>
   )
 }

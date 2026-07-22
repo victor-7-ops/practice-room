@@ -1,5 +1,6 @@
 import { profile } from '../content/profile'
 import type { SocialLink } from '../content/profile'
+import { contactV2 } from '../content/v2'
 import ContactButton from './ContactButton'
 import FadeIn from './FadeIn'
 
@@ -40,6 +41,14 @@ export default function Footer() {
       </FadeIn>
 
       <ContactButton />
+
+      <div className="mt-6 flex flex-col items-center gap-1 text-sm text-mist/60">
+        <a href={`mailto:${profile.email}`} className="hover:text-amber">
+          {profile.email}
+        </a>
+        <span>{contactV2.phone}</span>
+        <span>{profile.location}</span>
+      </div>
 
       <div className="mt-10 flex gap-6">
         {profile.socials.map((social) => (

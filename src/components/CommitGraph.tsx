@@ -18,9 +18,11 @@ function randomTones(): number[] {
 /** Commit-graph backdrop behind the hero text — pure CSS grid, no canvas. */
 export default function CommitGraph() {
   const reduced = useReducedMotion()
-  const [tones, setTones] = useState<number[]>(randomTones)
+  const [tones, setTones] = useState<number[]>(() => new Array(ROWS * COLS).fill(0))
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- randomize only after mount to avoid SSR hydration mismatch
+    setTones(randomTones())
     if (reduced) return
     const id = window.setInterval(() => {
       setTones((prev) => {

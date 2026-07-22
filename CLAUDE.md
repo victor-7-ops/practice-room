@@ -1,15 +1,25 @@
-# CLAUDE.md — Victor Portfolio ("The Practice Room")
+# CLAUDE.md — Victor Portfolio ("The Practice Room") v2
 
 ## Project
-Personal portfolio for Victor Gadiana — full-stack developer, drummer (KIDZ THESE DAYS), endurance athlete. Single-page landing site, dark theme, with an interactive 3D hero scene ("The Practice Room") that doubles as navigation.
+Full-stack developer / agentic AI & automation engineer portfolio for Victor Gadiana. v2 is a conversion funnel targeting freelance clients (PH SMEs, ops managers, agency founders) first, recruiters second — not a static bio page. Dark theme, interactive 3D hero scene ("The Practice Room") retained as a signature element. Full spec: `~/Downloads/BUILDPLAN.md`.
 
 ## Stack (do not deviate)
-- Vite + React 18 + TypeScript (strict)
+- Next.js 15 (App Router) + React 19 + TypeScript (strict)
 - Tailwind CSS 3.4
 - Framer Motion ^12
-- React Three Fiber + @react-three/drei (Phase 2 only)
+- React Three Fiber + @react-three/drei
 - Lucide React for icons
 - Deploy target: Vercel
+
+Migrated from Vite SPA in v2 Phase 1 — SSR fixes crawler invisibility, enables `/project/[slug]` routes and the Metadata/OG API. Client Components (`'use client'`) required on anything using hooks, framer-motion, or R3F; verify server/client boundary before passing functions as props into client children.
+
+## Sitemap (v2 ships first four; rest is v3)
+```
+/                       home (funnel)
+/work                   all projects, filterable
+/project/[slug]         case study per featured project
+/discovery              booking page (Cal.com embed)
+```
 
 ## Design System — "Ember Tempo"
 - Base: `#0B0D10` (ink) — html, body, #root, main wrapper
@@ -32,10 +42,10 @@ Personal portfolio for Victor Gadiana — full-stack developer, drummer (KIDZ TH
 7. Commit at the end of every numbered step with a conventional-commit message.
 
 ## Content Source
-All text, project data, links, and stats come from `src/content/profile.ts`, seeded from `victor-master-profile.md`. Items marked TODO in that file get placeholder values prefixed `TODO:`.
+All text, project data, links, and stats come from typed files in `src/content/` (`profile.ts` plus `Project`, `IndexItem`, `Service`, `Metric`, `Testimonial`, `FAQ` types per BUILDPLAN §7). Items with missing real data get placeholder values prefixed `TODO:` — never fabricated numbers, names, or quotes (BUILDPLAN §4.6, §4.7: real metrics or none, real testimonial or a labeled placeholder).
 
 ## What NOT to build
 - No metronome scroll bar
-- No CMS, no backend, no contact form (mailto link only)
-- No router — single page, anchor scrolling
-- No cookie banners, no analytics in Phase 1–2
+- No CMS, no backend, no contact form (mailto link only — booking via Cal.com embed on `/discovery`)
+- No cookie banners, no analytics beyond Vercel Analytics + UTM tracking
+- No programmatic SEO footer (BUILDPLAN §1: premature at this scale, reads as spammy)
