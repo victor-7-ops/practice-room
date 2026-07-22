@@ -1,14 +1,10 @@
 'use client'
-import { profile } from '../content/profile'
+import { heroV2 } from '../content/v2'
 import FadeIn from './FadeIn'
 import Navbar from './Navbar'
-import ContactButton from './ContactButton'
+import GhostButton from './GhostButton'
 import CommitGraph from './CommitGraph'
-import HeroVisual from './HeroVisual'
-
-function scrollToSection(sectionId: string) {
-  document.querySelector(sectionId)?.scrollIntoView({ behavior: 'smooth' })
-}
+import AgentDemo from './AgentDemo'
 
 export default function Hero() {
   return (
@@ -40,49 +36,46 @@ export default function Hero() {
         <div className="relative">
           <CommitGraph />
           <div className="relative z-10">
-            <FadeIn delay={0.1}>
-              <p className="mb-4 text-xs uppercase tracking-[0.3em] text-amber">
-                {profile.eyebrow}
-              </p>
-            </FadeIn>
             <h1>
               <FadeIn delay={0.15} y={40}>
                 <span
-                  className="hero-heading block"
-                  style={{ fontSize: 'clamp(2.5rem, 7vw, 6.5rem)' }}
+                  className="hero-heading block font-black leading-[0.95]"
+                  style={{ fontSize: 'clamp(2.8rem, 8vw, 6rem)' }}
                 >
-                  {profile.heroLine1}
-                </span>
-              </FadeIn>
-              <FadeIn delay={0.25} y={40}>
-                <span
-                  className="hero-heading block font-black leading-none"
-                  style={{ fontSize: 'clamp(4.5rem, 13vw, 12rem)' }}
-                >
-                  {profile.heroLine2}
+                  {heroV2.headline}
                 </span>
               </FadeIn>
             </h1>
-            <FadeIn delay={0.35}>
-              <p className="mt-6 max-w-md font-light uppercase tracking-wide text-mist">
-                {profile.subtitle}
+            <FadeIn delay={0.3}>
+              <p className="mt-6 max-w-md font-light text-mist">{heroV2.subhead}</p>
+            </FadeIn>
+            <FadeIn delay={0.4}>
+              <p className="mt-6 text-[0.65rem] uppercase tracking-[0.25em] text-amber sm:text-xs">
+                {heroV2.trustLine}
               </p>
             </FadeIn>
-            <FadeIn delay={0.45}>
-              <p className="mt-6 text-[0.65rem] tracking-[0.25em] text-amber sm:text-xs">
-                {profile.statStrip.join(' · ')}
-              </p>
-            </FadeIn>
-            <FadeIn delay={0.55}>
-              <div className="mt-8">
-                <ContactButton />
+            <FadeIn delay={0.5}>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#contact"
+                  className="inline-block rounded-full px-8 py-3.5 font-medium uppercase tracking-wider text-ink transition-transform duration-200 hover:scale-105"
+                  style={{
+                    background:
+                      'linear-gradient(123deg, #1A0E08 7%, #FF4D1C 37%, #FF9E2C 72%, #FFD166 100%)',
+                    outline: '2px solid #FFFFFF',
+                    outlineOffset: '-3px',
+                  }}
+                >
+                  {heroV2.ctaPrimary}
+                </a>
+                <GhostButton label={heroV2.ctaGhost} url="#work" />
               </div>
             </FadeIn>
           </div>
         </div>
 
         <FadeIn delay={0.6} y={30} className="h-full">
-          <HeroVisual onObjectSelect={scrollToSection} />
+          <AgentDemo />
         </FadeIn>
       </div>
     </header>
