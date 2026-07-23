@@ -2,16 +2,17 @@ import type { Metadata } from 'next'
 import { Kanit, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
+// Weights trimmed to what's actually used (font-light/medium/bold/black — grep-verified).
 const kanit = Kanit({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  weight: ['300', '500', '700', '900'],
   variable: '--font-kanit',
   display: 'swap',
 })
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
 })
