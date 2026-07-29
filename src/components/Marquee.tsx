@@ -1,30 +1,20 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { forwardRef, useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { profile } from '../content/profile'
 import type { MarqueeItem } from '../content/profile'
 import Placeholder from './Placeholder'
 
-function MarqueeRow({
-  items,
-  label,
-  accent,
-  offset,
-}: {
-  items: MarqueeItem[]
-  label: string
-  accent: string
-  offset: number
-}) {
+const MarqueeRow = forwardRef<
+  HTMLDivElement,
+  { items: MarqueeItem[]; label: string; accent: string }
+>(function MarqueeRow({ items, label, accent }, ref) {
   return (
     <div className="mb-8">
       <p className="mb-2 px-6 text-xs tracking-[0.3em] md:px-10" style={{ color: accent }}>
         {label}
       </p>
-      <div
-        className="flex gap-3"
-        style={{ transform: `translateX(${offset}px)`, willChange: 'transform' }}
-      >
+      <div ref={ref} className="flex gap-3" style={{ willChange: 'transform' }}>
         {items.map((item) =>
           item.src ? (
             <img
@@ -45,24 +35,34 @@ function MarqueeRow({
       </div>
     </div>
   )
-}
+})
 
 export default function Marquee() {
   const reduced = useReducedMotion()
   const sectionRef = useRef<HTMLElement>(null)
-  const [offset, setOffset] = useState(0)
+  const row1Ref = useRef<HTMLDivElement>(null)
+  const row2Ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (reduced) return
-    const onScroll = () => {
+    let raf = 0
+    const update = () => {
+      raf = 0
       const el = sectionRef.current
       if (!el) return
-      const sectionTop = el.offsetTop
-      setOffset((window.scrollY - sectionTop + window.innerHeight) * 0.3)
+      const base = (window.scrollY - el.offsetTop + window.innerHeight) * 0.3
+      if (row1Ref.current) row1Ref.current.style.transform = `translateX(${base - 200}px)`
+      if (row2Ref.current) row2Ref.current.style.transform = `translateX(${-(base - 200)}px)`
     }
-    onScroll()
+    const onScroll = () => {
+      if (raf === 0) raf = requestAnimationFrame(update)
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [reduced])
 
   return (
@@ -72,18 +72,8 @@ export default function Marquee() {
       aria-label="Work and life in motion"
       className="overflow-hidden py-16"
     >
-      <MarqueeRow
-        items={profile.marqueeRow1}
-        label="// SHIPPED"
-        accent="#FF4D1C"
-        offset={reduced ? 0 : offset - 200}
-      />
-      <MarqueeRow
-        items={profile.marqueeRow2}
-        label="// LIVED"
-        accent="#FFD166"
-        offset={reduced ? 0 : -(offset - 200)}
-      />
+      <MarqueeRow ref={row1Ref} items={profile.marqueeRow1} label="// SHIPPED" accent="#FF4D1C" />
+      <MarqueeRow ref={row2Ref} items={profile.marqueeRow2} label="// LIVED" accent="#FFD166" />
     </section>
   )
 }

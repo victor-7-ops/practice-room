@@ -167,7 +167,7 @@ export const profile: Profile = {
       number: '03',
       name: 'RouteMaster',
       category: 'Game',
-      discipline: 'music',
+      discipline: 'dev',
       description: '3D mobile game built in Godot.',
       buttonLabel: 'View Game',
       url: 'https://example.com/TODO-routemaster',

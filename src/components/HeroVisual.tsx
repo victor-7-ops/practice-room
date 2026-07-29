@@ -24,7 +24,7 @@ function FallbackCard() {
               'linear-gradient(135deg, rgba(255,77,28,0.5) 0%, rgba(255,158,44,0.35) 100%)',
           }}
         />
-        <p className="text-xs uppercase tracking-[0.3em] text-mist/50">The Practice Room</p>
+        <p className="text-xs uppercase tracking-[0.3em] text-mist/60">The Practice Room</p>
       </div>
     </div>
   )

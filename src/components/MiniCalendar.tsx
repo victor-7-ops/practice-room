@@ -41,7 +41,7 @@ export default function MiniCalendar() {
                 className={`rounded py-1 text-[0.45rem] font-medium transition-all duration-200 ${
                   isBooked
                     ? 'bg-ember text-white'
-                    : 'bg-mist/5 text-mist/50 hover:bg-amber hover:text-ink'
+                    : 'bg-mist/5 text-mist/60 hover:bg-amber hover:text-ink'
                 }`}
                 style={{ transform: popped === key ? 'scale(1.15)' : 'scale(1)' }}
               >

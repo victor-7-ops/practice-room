@@ -22,10 +22,10 @@ committed first (CLAUDE.md rule 7 — commit per step). Suggested message:
 | Plan | Title | Priority | Effort | Depends on | Status |
 |------|-------|----------|--------|------------|--------|
 | 001  | Make `npm run lint` pass (green baseline) | P1 | S | — | DONE (verified 2026-07-08) |
-| 002  | Marquee parallax via DOM transforms, not state | P2 | M | — | TODO |
-| 003  | Disable smooth scroll under prefers-reduced-motion | P2 | S | — | TODO (drift note: index.css/Hero.tsx gained unrelated additions since planning; target excerpts still match) |
-| 004  | Remove `'use client'`, fix RouteMaster accent, sync CLAUDE.md | P2 | S | — | TODO |
-| 005  | Raise low-opacity small text to WCAG AA contrast | P2 | S | — | TODO |
+| 002  | Marquee parallax via DOM transforms, not state | P2 | M | — | DONE (verified 2026-07-29) |
+| 003  | Disable smooth scroll under prefers-reduced-motion | P2 | S | — | DONE (already satisfied — Next.js migration's Phase 4 audit added the `@media (prefers-reduced-motion: reduce) { scroll-behavior: auto !important }` gate in app/globals.css; no imperative scrollIntoView call exists in the codebase) |
+| 004  | Remove `'use client'`, fix RouteMaster accent, sync CLAUDE.md | P2 | S | — | DONE (verified 2026-07-29 — `'use client'` step is now MOOT/superseded: repo migrated to Next.js App Router, where the directive is required, not invalid; only fixed RouteMaster `discipline: 'music'` → `'dev'`. CLAUDE.md stack docs already synced during migration.) |
+| 005  | Raise low-opacity small text to WCAG AA contrast | P2 | S | — | DONE (verified 2026-07-29 — Footer.tsx and MiniCalendar.tsx:27 already fixed pre-Next.js-migration; fixed remaining MiniCalendar.tsx:44 and HeroVisual.tsx:27 `/50`→`/60`) |
 | 006  | OG/Twitter meta + Vercel preview + Lighthouse baseline | P2 | M | 004, 005 (soft) | TODO |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (one-line reason) | REJECTED (one-line rationale)
