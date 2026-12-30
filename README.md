@@ -1,73 +1,62 @@
-# React + TypeScript + Vite
+# The Practice Room
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Victor Gadiana's personal portfolio site — a conversion-focused funnel for freelance full-stack dev / agentic AI & automation work, aimed at SMEs, ops managers, and agency founders first, recruiters second. Built around "The Practice Room," an interactive 3D hero scene, under a dark "Ember Tempo" design system.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Next.js 15** (App Router), **React 19**, **TypeScript** (strict)
+- **Tailwind CSS 3.4**
+- **Framer Motion** for animation
+- **React Three Fiber** + **@react-three/drei** for the 3D hero scene
+- **Lucide React** for icons
+- Deployed on **Vercel**
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+/                   home (funnel)
+/work               all projects, filterable
+/project/[slug]      case study per featured project
+/discovery          booking page (Cal.com embed)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+app/                 Next.js App Router pages (home, /work, /project/[slug], /discovery)
+src/components/      UI components (Hero, Navbar, Projects, CaseStudy, etc.)
+src/three/           React Three Fiber hero scene (PracticeRoom.tsx)
+src/content/         All copy, project data, links and stats — typed content files
+                      (profile.ts is the source of truth; nothing is hardcoded in components)
+plans/               Implementation plans for ongoing/known improvements
+public/              Static assets (favicon, icons)
+```
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to view it.
+
+### Other scripts
+
+```bash
+npm run build   # Production build
+npm run start   # Serve the production build locally
+npm run lint    # ESLint
+```
+
+## Design System — "Ember Tempo"
+
+- Dark theme: ink base (`#0B0D10`), mist text (`#E3E8EC`), ember/amber/gold accent gradient
+- Font: Kanit — headings bold/black uppercase, body light/medium
+- Fluid type via `clamp()`, mobile-first Tailwind breakpoints
+- The 3D canvas is an enhancement, never a dependency: it's lazy-loaded and the site is fully usable with it removed, with a static fallback for reduced motion, WebGL failure, or small viewports.
+
+## Notes
+
+- All content (project data, stats, testimonials, FAQs) lives in typed files under `src/content/`, not hardcoded in components — see `src/content/profile.ts`.
+- See `plans/README.md` for the status of in-progress improvement plans, and `CLAUDE.md` for the full design-system and build-phase rules this project follows.
